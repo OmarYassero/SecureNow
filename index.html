@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureNow - Enterprise AI Security Platform</title>
+    <meta name="description" content="AI-powered enterprise security platform with automated threat detection, vulnerability assessment, and compliance management.">
+    <meta name="keywords" content="AI security, enterprise security, threat detection, vulnerability assessment, compliance automation">
+    <meta name="author" content="SecureNow Security Team">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="SecureNow - Enterprise AI Security Platform">
+    <meta property="og:description" content="AI-powered enterprise security with automated threat detection and compliance.">
+    <meta property="og:image" content="/securenow-og.png">
+    <meta property="og:url" content="https://securenow.com">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark light">
+</head>
+<body class="dark">
+    <!-- Keyboard Shortcuts Helper (Hidden by default) -->
+    <div id="keyboardHelp" class="keyboard-help">
+        <div class="help-content">
+            <h3>Keyboard Shortcuts</h3>
+            <ul>
+                <li><kbd>D</kbd> - Toggle dark/light mode</li>
+                <li><kbd>G</kbd> - Go to GitHub</li>
+                <li><kbd>T</kbd> - Try demo terminal</li>
+                <li><kbd>S</kbd> - Open search</li>
+                <li><kbd>ESC</kbd> - Close modals</li>
+                <li><kbd>?</kbd> - Show this help</li>
+            </ul>
+            <button onclick="hideKeyboardHelp()" class="close-help">Got it</button>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div id="searchOverlay" class="search-overlay">
+        <div class="search-container">
+            <div class="search-header">
+                <input type="text" id="searchInput" placeholder="Search documentation, features, or commands..." autocomplete="off">
+                <button onclick="closeSearch()" class="close-search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-results">
+                <div class="search-suggestions">
+                    <h4>Popular Searches</h4>
+                    <ul>
+                        <li><a href="#installation">Installation Guide</a></li>
+                        <li><a href="#api">API Documentation</a></li>
+                        <li><a href="#demo">Live Demo</a></li>
+                        <li><a href="#pricing">Pricing Plans</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">
+                <span class="pulse">INITIALIZING SECURENOW PLATFORM...</span>
+            </div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+                <span class="progress-text">Loading security modules...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Indicator -->
+    <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot online"></div>
+        <span class="status-text">All Systems Operational</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="nav-logo">
+                    <div class="logo-icon">🛡️</div>
+                    <span class="logo-text">SecureNow</span>
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#demo" class="nav-link">Demo</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <a href="#docs" class="nav-link">Docs</a>
+                    <a href="#community" class="nav-link">Community</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode (D)">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="search-toggle" onclick="openSearch()" title="Open search (S)">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="https://github.com/enterprise-security/securenow" target="_blank" class="github-star" title="Star on GitHub (G)">
+                        <i class="fab fa-github"></i>
+                        <span class="star-count">2.4k</span>
+                    </a>
+                    <div class="cta-buttons">
+                        <a href="#get-started" class="btn btn-primary">Get Started Free</a>
+                        <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+                    </div>
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <a href="#features" class="mobile-nav-link">Features</a>
+                <a href="#demo" class="mobile-nav-link">Demo</a>
+                <a href="#pricing" class="mobile-nav-link">Pricing</a>
+                <a href="#docs" class="mobile-nav-link">Documentation</a>
+                <a href="#community" class="mobile-nav-link">Community</a>
+                <div class="mobile-actions">
+                    <a href="#get-started" class="btn btn-primary">Get Started Free</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-text">TRUSTED BY 500+ ENTERPRISES</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="gradient-text">AI-Powered Security</span>
+                        <span class="hero-subtitle">for the Modern Enterprise</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Automated threat detection, real-time vulnerability assessment, and intelligent compliance management in one unified platform.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="99.9">99.9</div>
+                            <div class="stat-label">Detection Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="70">70</div>
+                            <div class="stat-label">% Time Saved</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="24">24</div>
+                            <div class="stat-label">/7 Monitoring</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-cta">
+                        <a href="#get-started" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play-circle"></i>
+                            Start Free Trial
+                        </a>
+                        <a href="#demo" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-terminal"></i>
+                            Live Demo
+                        </a>
+                        <button onclick="showVideoDemo()" class="btn btn-ghost btn-lg">
+                            <i class="fas fa-play"></i>
+                            Watch Demo (2 min)
+                        </button>
+                    </div>
+                    
+                    <!-- Installation Instructions -->
+                    <div class="installation-section">
+                        <div class="installation-header">
+                            <h3>Get Started in 60 Seconds</h3>
+                            <div class="installation-tabs">
+                                <button class="tab-btn active" onclick="switchInstallTab('pip')">pip</button>
+                                <button class="tab-btn" onclick="switchInstallTab('docker')">Docker</button>
+                                <button class="tab-btn" onclick="switchInstallTab('npm')">npm</button>
+                            </div>
+                        </div>
+                        
+                        <div class="terminal-container">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">bash</span>
+                                <button class="copy-btn" onclick="copyInstallCode()">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="terminal-content">
+                                <code id="installCode">pip install securenow</code>
+                                <div class="terminal-output" id="installOutput">
+                                    <span class="prompt">$</span> pip install securenow
+                                    <br>
+                                    <span class="success">✓ Successfully installed securenow</span>
+                                    <br>
+                                    <span class="prompt">$</span> securenow configure
+                                    <br>
+                                    <span class="info">→ Configuration completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Demo Modal -->
+        <div id="videoModal" class="video-modal">
+            <div class="video-modal-content">
+                <button onclick="closeVideoDemo()" class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Product Demo Video</p>
+                        <small>2 minutes overview of SecureNow platform</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <section class="trust-section">
+            <div class="trust-container">
+                <h3 class="trust-title">Trusted by Security Teams at</h3>
+                <div class="trust-logos">
+                    <div class="trust-logo">Fortune 500</div>
+                    <div class="trust-logo">Tech Unicorns</div>
+                    <div class="trust-logo">Government</div>
+                    <div class="trust-logo">Healthcare</div>
+                    <div class="trust-logo">Finance</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Comparison -->
+        <section id="features" class="comparison-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    Why Security Teams Choose SecureNow
+                </h2>
+                
+                <div class="comparison-table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Traditional Tools</th>
+                                <th>SecureNow AI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AI-Powered Analysis</td>
+                                <td><span class="badge no">❌ Manual</span></td>
+                                <td><span class="badge yes">✅ Automated</span></td>
+                            </tr>
+                            <tr>
+                                <td>Real-time Threat Intel</td>
+                                <td><span class="badge no">❌ Delayed</span></td>
+                                <td><span class="badge yes">✅ Live Feed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Multi-Agent Architecture</td>
+                                <td><span class="badge no">❌ Single Tool</span></td>
+                                <td><span class="badge yes">✅ Coordinated Agents</span></td>
+                            </tr>
+                            <tr>
+                                <td>Learning Capability</td>
+                                <td><span class="badge no">❌ Static</span></td>
+                                <td><span class="badge yes">✅ Adaptive</span></td>
+                            </tr>
+                            <tr>
+                                <td>Compliance Automation</td>
+                                <td><span class="badge no">❌ Manual Reports</span></td>
+                                <td><span class="badge yes">✅ Auto-generated</span></td>
+                            </tr>
+                            <tr>
+                                <td>Integration Ecosystem</td>
+                                <td><span class="badge limited">⚠️ Limited</span></td>
+                                <td><span class="badge yes">✅ 100+ Integrations</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Demo Section -->
+        <section id="demo" class="demo-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fas fa-terminal"></i>
+                    Interactive Demo
+                </h2>
+                
+                <div class="demo-container">
+                    <div class="demo-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">SecureNow AI Terminal</span>
+                            <div class="terminal-actions">
+                                <button onclick="clearDemo()" title="Clear terminal">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button onclick="runDemo()" title="Run demo script">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button onclick="resetDemo()" title="Reset demo">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-output" id="demoOutput">
+                                <div class="welcome-message">
+                                    <p>Welcome to SecureNow AI Interactive Demo</p>
+                                    <p>Type <code>help</code> for available commands</p>
+                                    <p>Try: <code>scan demo.target.com</code> or <code>analyze --vulnerabilities</code></p>
+                                </div>
+                            </div>
+                            <div class="terminal-input">
+                                <span class="prompt">$</span>
+                                <input type="text" id="demoInput" placeholder="Enter command..." autocomplete="off" onkeydown="handleDemoInput(event)">
+                                <button onclick="executeCommand()" class="execute-btn">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-info">
+                        <h3>Try These Commands:</h3>
+                        <div class="command-list">
+                            <button onclick="insertCommand('scan demo.target.com')" class="command-btn">
+                                <code>scan demo.target.com</code>
+                                <span>Run security scan</span>
+                            </button>
+                            <button onclick="insertCommand('analyze --vulnerabilities')" class="command-btn">
+                                <code>analyze --vulnerabilities</code>
+                                <span>Analyze vulnerabilities</span>
+                            </button>
+                            <button onclick="insertCommand('report --generate')" class="command-btn">
+                                <code>report --generate</code>
+                                <span>Generate compliance report</span>
+                            </button>
+                            <button onclick="insertCommand('help')" class="command-btn">
+                                <code>help</code>
+                                <span>Show all commands</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="usecases-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    Real-World Use Cases
+                </h2>
+                
+                <div class="usecases-grid">
+                    <div class="usecase-card">
+                        <div class="usecase-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Penetration Testing Teams</h3>
+                        <p>"SecureNow reduced our manual testing time by 70% and found 3 zero-day vulnerabilities our team missed."</p>
+                        <div class="usecase-author">
+                            <strong>Security Lead, FinTech Company</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h3>Healthcare Compliance</h3>
+                        <p>"Automated HIPAA compliance reporting saved us 200+ hours monthly and improved our audit readiness."</p>
+                        <div class="usecase-author">
+                            <strong>Compliance Officer, Healthcare Network</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Cloud Security</h3>
+                        <p>"Real-time monitoring of our AWS infrastructure prevented 15+ potential breaches in the last quarter."</p>
+                        <div class="usecase-author">
+                            <strong>Cloud Security Engineer, SaaS Platform</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    Frequently Asked Questions
+                </h2>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(0)">
+                            Is SecureNow legal for penetration testing?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, SecureNow is designed for authorized security testing only. Always obtain written permission before scanning any systems you don't own or manage. We include built-in checks for proper authorization.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(1)">
+                            How does it differ from Metasploit/Burp Suite?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>SecureNow integrates AI-powered analysis with traditional tools, providing intelligent prioritization, automated reporting, and continuous learning. It complements rather than replaces traditional tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(2)">
+                            Can I use it for bug bounty programs?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely! Many bug bounty hunters use SecureNow to automate reconnaissance and vulnerability scanning. Always follow each program's rules and rate limits.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(3)">
+                            What's the learning curve?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Beginner-friendly with guided workflows, but powerful enough for experts. Most users are productive within hours, with advanced features available as you grow.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(4)">
+                            Is there an on-premises version?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we offer both cloud SaaS and on-premises deployments. Contact our sales team for on-premises licensing and deployment options.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section class="roadmap-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    🚀 Development Roadmap
+                </h2>
+                
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item completed">
+                        <div class="roadmap-status">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="roadmap-content">
+                            <h3>Q1 2025 - Cloud Security Scanner</h3>
+                            <p>Enhanced AWS, Azure, and GCP security scanning</p>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-item current">
+                        <div class="roadmap-status">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="roadmap-content">
+                            <h3>Q2 2025 - Mobile App Security</h3>
+                            <p>iOS/Android app vulnerability assessment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-item planned">
+                        <div class="roadmap-status">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="roadmap-content">
+                            <h3>Q3 2025 - Compliance Auto-Reporting</h3>
+                            <p>Automated compliance reports for GDPR, HIPAA, SOC2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <h2 class="section-title">
+                    Ready to Transform Your Security?
+                </h2>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <p>Contact our security experts for a personalized demo or to discuss enterprise needs.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <a href="mailto:sales@securenow.com">sales@securenow.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <i class="fas fa-comments"></i>
+                                <div>
+                                    <h4>Live Chat</h4>
+                                    <p>Available 9AM-6PM EST</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <a href="tel:+18005551234">+1 (800) 555-1234</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form id="contactForm" onsubmit="submitContactForm(event)">
+                            <div class="form-group">
+                                <input type="text" placeholder="Full Name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="email" placeholder="Work Email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="text" placeholder="Company">
+                            </div>
+                            
+                            <div class="form-group">
+                                <select required>
+                                    <option value="" disabled selected>What are you interested in?</option>
+                                    <option value="demo">Product Demo</option>
+                                    <option value="pricing">Pricing</option>
+                                    <option value="enterprise">Enterprise Solution</option>
+                                    <option value="partnership">Partnership</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <textarea placeholder="Tell us about your security needs..." rows="4"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <div class="logo-icon">🛡️</div>
+                            <span class="logo-text">SecureNow</span>
+                        </div>
+                        <p class="footer-description">
+                            AI-powered security platform for modern enterprises.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#pricing">Pricing</a></li>
+                            <li><a href="#demo">Demo</a></li>
+                            <li><a href="#api">API</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#docs">Documentation</a></li>
+                            <li><a href="#blog">Blog</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#community">Community</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#privacy">Privacy Policy</a></li>
+                            <li><a href="#terms">Terms of Service</a></li>
+                            <li><a href="#security">Security Policy</a></li>
+                            <li><a href="#compliance">Compliance</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2025 SecureNow. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#cookies">Cookie Policy</a>
+                        <a href="#sitemap">Sitemap</a>
+                        <a href="#status">Status</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to Top -->
+        <button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb" id="breadcrumb">
+            <div class="breadcrumb-container">
+                <a href="#" class="breadcrumb-item">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current" id="breadcrumbCurrent">SecureNow</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
